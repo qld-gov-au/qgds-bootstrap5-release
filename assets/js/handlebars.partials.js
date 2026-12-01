@@ -1132,7 +1132,7 @@
   </section>
   {{/each }}
 </div>`;var _=`
-<!-- VERSION_DETAILS={"project_id":"@qld-gov-au/qgds-bootstrap5","version":"2.4.8","branch":"QGDS-1250-Quickexit-v2","tag":"","commit":"a3c45a447aae6fc73df19c35bc23abd605944e11","majorVersion":"v2"} -->
+<!-- VERSION_DETAILS={"project_id":"@qld-gov-au/qgds-bootstrap5","version":"2.4.8","branch":"QGDS-1250-Quickexit-v2","tag":"","commit":"27626a7e643840d81024b28f5650210791de3196","majorVersion":"v2"} -->
 
 {{! Select environment, used verbatium if not using predefind key
 cdn := PROD|STAGING|BETA|TEST|DEV|???
