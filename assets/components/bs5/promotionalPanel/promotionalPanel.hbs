@@ -13,7 +13,7 @@
 {{~/inline}}
 
 {{! Promotional Panel component markup }}
-<section class="qld-promo-panel {{isdefined type 'contained'}} {{isdefined variantClass 'default'}} {{#ifCond contentAlignment '===' 'content-right'}}content-right{{else}}content-left{{/ifCond}} {{#ifCond type 'in' 'indent-text,indent-img'}}indent{{/ifCond}}">
+<section class="qld-promo-panel {{isdefined variantClass 'default'}} {{isdefined type 'contained'}} {{#ifCond type 'in' 'indent-text,indent-img'}}indent{{/ifCond}} {{#ifCond contentAlignment '===' 'content-right'}}content-right{{else}}content-left{{/ifCond}}">
     <div class="promo-panel-container" {{> promoBackgroundImage}}>
 
         <div class="image-panel">
@@ -30,12 +30,8 @@
             {{/if}}
             <div class="main">
                 {{#if title}}
-    {{#ifCond headingTag 'in' 'h2,h3,h4,h5,h6'}}
-        <{{headingTag}} class="promo-title">{{~{title}~}}</{{headingTag}}>
-    {{else}}
-        <h2 class="promo-title">{{~{title}~}}</h2>
-    {{/ifCond}}
-{{/if}}
+                    <{{isdefined headingTag 'h2'}} class="promo-title">{{~{title}~}}</{{isdefined headingTag 'h2'}}>
+                {{/if}}
                 {{#if abstract}}
                     <div class="promo-abstract">
                         {{~{abstract}~}}
