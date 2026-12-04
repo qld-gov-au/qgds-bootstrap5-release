@@ -822,7 +822,7 @@
                 </div>
             </div>
         </div>
-    </div>`;var O=`{{#if followLinks }}
+    </div>`;var P=`{{#if followLinks }}
     <ul class="nav footer-link-list footer-link-list--social">    
     {{#each followLinks }}
       <li>
@@ -833,7 +833,7 @@
       </li>
     {{/each }}
     </ul>
-{{/if}}`;var P=`<footer class="qld-footer {{ variantClass }}" role="contentinfo">
+{{/if}}`;var O=`<footer class="qld-footer {{ variantClass }}" role="contentinfo">
   <!-- Footer content container -->
   <div class="container">
     {{#if sitename}}
@@ -1162,7 +1162,7 @@
   </section>
   {{/each }}
 </div>`;var _=`
-<!-- VERSION_DETAILS={"project_id":"@qld-gov-au/qgds-bootstrap5","version":"2.4.6","branch":"develop","tag":"","commit":"de8e34a3be28fbd665b4373a876fa6efed48bb67","majorVersion":"v2"} -->
+<!-- VERSION_DETAILS={"project_id":"@qld-gov-au/qgds-bootstrap5","version":"2.4.6","branch":"develop","tag":"","commit":"356cf070d79c35a63c078734931456216fdc4ee0","majorVersion":"v2"} -->
 
 {{! Select environment, used verbatium if not using predefind key
 cdn := PROD|STAGING|BETA|TEST|DEV|???
@@ -1386,8 +1386,14 @@ cdn := PROD|STAGING|BETA|TEST|DEV|???
             </section>
             {{/if}}
 
-            <section class="py-5 mt-md-3 bg-light">
-                <div class="container">
+            {{#if promotionalPanel}}
+            <section class="">
+                {{> promotionalPanel promotionalPanel}}
+            </section>
+            {{/if}}
+
+            <section class="bg-light py-64 mt-n64">
+                <div class="container pt-64">
                     <h2 id="content-heading">Section heading (H2)</h2>
 
                     <div class="row">
@@ -1427,16 +1433,60 @@ cdn := PROD|STAGING|BETA|TEST|DEV|???
                 </div>
             </section>
 
-            {{#if promotionalPanel}}
-            <section class="pt-5 bg-light">
-                <div class="container is-extended">
-                    {{> promotionalPanel promotionalPanel}}
+            {{#if promotionalPanelContained}}
+            <section class="bg-light">
+                {{> promotionalPanel promotionalPanelContained}}
+            </section>
+            {{/if}}
+            <section class="dark-alt py-64 mt-n64">
+                <div class="container pt-64">
+                    <h2 id="content-heading">Section heading (H2)</h2>
+
+                    <div class="row">
+                        <div class="col-md-4 mb-4">
+                            <h3 id="inspection">Content heading (H3)</h3>
+                            <p>Lorem ipsum dolor sit amet consectetur. Viverra eu pulvinar a eu mauris ac at ultricies
+                                est.
+                                Tincidunt ultrices commodo vestibulum non netus. </p>
+                            <p>Mauris maecenas lacus hendrerit urna ultricies auctor. Sed tristique nascetur sapien
+                                condimentum adipiscing augue quisque eu.</p>
+
+                            {{> callToAction callToAction}}
+                        </div>
+
+                        <div class="col-md-4 mb-4">
+                            <h3 id="inspection">Content heading (H3)</h3>
+                            <p>Lorem ipsum dolor sit amet consectetur. Viverra eu pulvinar a eu mauris ac at ultricies
+                                est.
+                                Tincidunt ultrices commodo vestibulum non netus. </p>
+                            <p>Mauris maecenas lacus hendrerit urna ultricies auctor. Sed tristique nascetur sapien
+                                condimentum adipiscing augue quisque eu.</p>
+
+                            {{> callToAction callToAction}}
+                        </div>
+
+                        <div class="col-md-4 mb-4">
+                            <h3 id="inspection">Content heading (H3)</h3>
+                            <p>Lorem ipsum dolor sit amet consectetur. Viverra eu pulvinar a eu mauris ac at ultricies
+                                est.
+                                Tincidunt ultrices commodo vestibulum non netus. </p>
+                            <p>Mauris maecenas lacus hendrerit urna ultricies auctor. Sed tristique nascetur sapien
+                                condimentum adipiscing augue quisque eu.</p>
+
+                            {{> callToAction callToAction}}
+                        </div>
+                    </div>
                 </div>
+            </section>
+
+            {{#if promotionalPanelPromo}}
+            <section class="dark-alt">
+                {{> promotionalPanel promotionalPanelPromo}}
             </section>
             {{/if}}
 
             {{#if cardGridBottom}}
-            <section class="py-64 dark-alt">
+            <section class="light py-64 mt-n64">
                 <div class="container pt-64">
                     <div class="row">
                         {{#each cardGridBottom.cards}}
@@ -1995,19 +2045,29 @@ cdn := PROD|STAGING|BETA|TEST|DEV|???
 
     </ul>
 
-</nav>`;var s1=`<section class="qld-promo-panel {{#ifCond type '==' 'indent-text'}}indent{{/ifCond}} {{#ifCond type '==' 'indent-img'}}indent{{/ifCond}} {{type}}">
-    <div class="row {{#ifCond type '==' 'promo'}}bg-img{{else}}{{variantClass}}{{/ifCond}} {{contentAlignment}}" 
-        {{#ifCond type '==' 'promo'}}
-            style="background-image: url({{promoImage}});"
-        {{/ifCond}}>
+</nav>`;var s1=`{{#*inline "promoBackgroundImage"~}}
+    {{#ifCond type '==' 'promo'}}
+        {{#if promoImage}}style="background-image: url('{{promoImage}}');"{{/if}}
+    {{/ifCond}}
+{{~/inline}}
+
+{{#*inline "nonPromoImageTag"~}}
+    {{#ifCond type '!=' 'promo'}}
+        {{#if promoImage}}
+        <img src="{{promoImage}}" alt="{{promoImageDescription}}">
+        {{/if}}
+    {{/ifCond}}
+{{~/inline}}
+
+{{! Promotional Panel component markup }}
+<section class="qld-promo-panel {{isdefined variantClass 'default'}} {{isdefined type 'contained'}} {{#ifCond type 'in' 'indent-text,indent-img'}}indent{{/ifCond}} {{#ifCond contentAlignment '===' 'content-right'}}content-right{{else}}content-left{{/ifCond}}">
+    <div class="promo-panel-container" {{> promoBackgroundImage}}>
+
         <div class="image-panel">
-            {{#ifCond type '!=' 'promo'}}
-            <img class="promo-panel-image" src="{{promoImage}}" alt="{{promoImageDescription}}">
-            {{else}}
-                <div class="promo-panel-image"></div>
-            {{/ifCond}}
+            {{> nonPromoImageTag}}
         </div>
-        <div class="content-panel {{variantClass}}">      
+
+        <div class="content-panel">
             {{#if icon}}
                 <div class="icon-container">
                     <div class="icon-body">
@@ -2017,7 +2077,7 @@ cdn := PROD|STAGING|BETA|TEST|DEV|???
             {{/if}}
             <div class="main">
                 {{#if title}}
-                    <h2>{{~{title}~}}</h2>
+                    <{{isdefined headingTag 'h2'}} class="promo-title">{{~{title}~}}</{{isdefined headingTag 'h2'}}>
                 {{/if}}
                 {{#if abstract}}
                     <div class="promo-abstract">
@@ -2029,10 +2089,10 @@ cdn := PROD|STAGING|BETA|TEST|DEV|???
                 {{/if}}
             </div>
             {{#if cta.items}}
-                <div class="cta-container">                            
-                    {{#each cta.items}}                        
-                        {{> callToAction label=value href=url target=target class=class arialabel=value id=id}}                        
-                    {{/each}}                            
+                <div class="cta-container">
+                    {{#each cta.items}}
+                        {{> callToAction label=value href=url target=target class=class arialabel=value id=id}}
+                    {{/each}}
                 </div>
             {{/if}}
             {{#if btn.items}}
@@ -2487,6 +2547,6 @@ cdn := PROD|STAGING|BETA|TEST|DEV|???
     {{/if}}
 
 </section>
-`;function d(e){e.registerPartial("accordion",f),e.registerPartial("backToTop",p),e.registerPartial("banner",u),e.registerPartial("blockquote",m),e.registerPartial("breadcrumbs",g),e.registerPartial("breadcrumbsWrapper",h),e.registerPartial("button",v),e.registerPartial("callout",b),e.registerPartial("callToAction",L),e.registerPartial("card",H),e.registerPartial("containerLayout",V),e.registerPartial("contentFooter",M),e.registerPartial("contentFooterWrapper",k),e.registerPartial("contentPageWithForm",y),e.registerPartial("contentPageWithSideNavigation",q),e.registerPartial("contentWrapper",Z),e.registerPartial("correctincorrect",x),e.registerPartial("customLinks",w),e.registerPartial("dateinput",T),e.registerPartial("details",S),e.registerPartial("directionLinks",A),e.registerPartial("feedbackForm",D),e.registerPartial("followLinks",O),e.registerPartial("footer",P),e.registerPartial("formcheck",I),e.registerPartial("fullPage",R),e.registerPartial("globalAlert",E),e.registerPartial("head",_),e.registerPartial("header",G),e.registerPartial("headerBrand",N),e.registerPartial("homePage",F),e.registerPartial("icon",Q),e.registerPartial("image",B),e.registerPartial("inpageAlert",j),e.registerPartial("inpagenav",W),e.registerPartial("link",J),e.registerPartial("linkColumns",Y),e.registerPartial("logo",U),e.registerPartial("logoCOADeliveringForQLD",$),e.registerPartial("logoCOALandscape",z),e.registerPartial("logoCOALandscape2Lines",K),e.registerPartial("mainContainerWrapper",X),e.registerPartial("metaDcTerms",e1),e.registerPartial("metaOpenGraph",i1),e.registerPartial("modal",a1),e.registerPartial("navbar",t1),e.registerPartial("pagination",C1),e.registerPartial("promotionalPanel",s1),e.registerPartial("quickexit",l1),e.registerPartial("searchInput",n1),e.registerPartial("select",o1),e.registerPartial("sidenav",r1),e.registerPartial("sidenavWrapper",d1),e.registerPartial("skipLinks",c1),e.registerPartial("spinner",f1),e.registerPartial("table",p1),e.registerPartial("tabs",u1),e.registerPartial("tag",m1),e.registerPartial("textarea",g1),e.registerPartial("textbox",h1),e.registerPartial("typography",v1),e.registerPartial("video",b1)}typeof Handlebars!="undefined"&&d(Handlebars);var L1=!1;function H1(e){typeof e=="undefined"&&console.error("Handlebars.init requires HandleBars"),typeof e!="undefined"?(L1?console.log("HandleBars Helpers And Partials already loaded, loading again"):L1=!0,r(e),d(e)):console.log("Handlebars not found, init failed")}typeof Handlebars!="undefined"&&H1(Handlebars);})();
+`;function d(e){e.registerPartial("accordion",f),e.registerPartial("backToTop",p),e.registerPartial("banner",u),e.registerPartial("blockquote",m),e.registerPartial("breadcrumbs",g),e.registerPartial("breadcrumbsWrapper",h),e.registerPartial("button",v),e.registerPartial("callout",b),e.registerPartial("callToAction",L),e.registerPartial("card",H),e.registerPartial("containerLayout",V),e.registerPartial("contentFooter",M),e.registerPartial("contentFooterWrapper",k),e.registerPartial("contentPageWithForm",y),e.registerPartial("contentPageWithSideNavigation",q),e.registerPartial("contentWrapper",Z),e.registerPartial("correctincorrect",x),e.registerPartial("customLinks",w),e.registerPartial("dateinput",T),e.registerPartial("details",S),e.registerPartial("directionLinks",A),e.registerPartial("feedbackForm",D),e.registerPartial("followLinks",P),e.registerPartial("footer",O),e.registerPartial("formcheck",I),e.registerPartial("fullPage",R),e.registerPartial("globalAlert",E),e.registerPartial("head",_),e.registerPartial("header",G),e.registerPartial("headerBrand",N),e.registerPartial("homePage",F),e.registerPartial("icon",Q),e.registerPartial("image",B),e.registerPartial("inpageAlert",j),e.registerPartial("inpagenav",W),e.registerPartial("link",J),e.registerPartial("linkColumns",Y),e.registerPartial("logo",U),e.registerPartial("logoCOADeliveringForQLD",$),e.registerPartial("logoCOALandscape",z),e.registerPartial("logoCOALandscape2Lines",K),e.registerPartial("mainContainerWrapper",X),e.registerPartial("metaDcTerms",e1),e.registerPartial("metaOpenGraph",i1),e.registerPartial("modal",a1),e.registerPartial("navbar",t1),e.registerPartial("pagination",C1),e.registerPartial("promotionalPanel",s1),e.registerPartial("quickexit",l1),e.registerPartial("searchInput",n1),e.registerPartial("select",o1),e.registerPartial("sidenav",r1),e.registerPartial("sidenavWrapper",d1),e.registerPartial("skipLinks",c1),e.registerPartial("spinner",f1),e.registerPartial("table",p1),e.registerPartial("tabs",u1),e.registerPartial("tag",m1),e.registerPartial("textarea",g1),e.registerPartial("textbox",h1),e.registerPartial("typography",v1),e.registerPartial("video",b1)}typeof Handlebars!="undefined"&&d(Handlebars);var L1=!1;function H1(e){typeof e=="undefined"&&console.error("Handlebars.init requires HandleBars"),typeof e!="undefined"?(L1?console.log("HandleBars Helpers And Partials already loaded, loading again"):L1=!0,r(e),d(e)):console.log("Handlebars not found, init failed")}typeof Handlebars!="undefined"&&H1(Handlebars);})();
 //# @qld-gov-au/qgds-bootstrap5 - v2.4.6
 //# sourceMappingURL=handlebars.partials.js.map
