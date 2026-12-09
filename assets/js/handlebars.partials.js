@@ -533,7 +533,7 @@
 </body>
 
 
-</html>`;var q=`<!DOCTYPE html>
+</html>`;var Z=`<!DOCTYPE html>
 <html lang="en">
 
 <head>
@@ -557,6 +557,11 @@
 
   <!-- Navbar -->
   {{> navbar navbar}}
+
+  <!-- Quick Exit -->
+  {{#if quickexit}}
+  {{> quickexit quickexit}}
+  {{/if}}
 
   {{#if banner}}
   {{> banner banner}}
@@ -712,7 +717,7 @@
 </body>
 
 
-</html>`;var Z=`<!-- Content Wrapper -->
+</html>`;var q=`<!-- Content Wrapper -->
 <div class="col-12 col-lg-8 ps-lg-64 qld-content-body" id="content">
   {{#if title}}<h1>{{title}}</h1>{{/if}}
   {{> @partial-block }}
@@ -1163,7 +1168,7 @@
   </section>
   {{/each }}
 </div>`;var _=`
-<!-- VERSION_DETAILS={"project_id":"@qld-gov-au/qgds-bootstrap5","version":"2.4.6","branch":"develop","tag":"","commit":"80f6ecbd8dd1a59c9414cef97b7cce9fa4c18eb8","majorVersion":"v2"} -->
+<!-- VERSION_DETAILS={"project_id":"@qld-gov-au/qgds-bootstrap5","version":"2.4.9","branch":"develop","tag":"","commit":"15022f2a6c91eca6701af28229e346095d7457d8","majorVersion":"v2"} -->
 
 {{! Select environment, used verbatium if not using predefind key
 cdn := PROD|STAGING|BETA|TEST|DEV|???
@@ -1309,6 +1314,9 @@ cdn := PROD|STAGING|BETA|TEST|DEV|???
             </div>
         </div>
     </div>
+    {{#if searchInputData}}
+        <div id="qld-header-search-overlay" class="qld-header-search-overlay"></div>
+    {{/if}}
 </header>`;var N=`
 <div class="qld-header-brand">
     <a class="qld-header-link d-lg-inline-flex align-middle" href="{{url}}"{{#unless logo}}{{#unless siteTitle}} aria-label="Queensland Government"{{/unless}}{{/unless}}>
@@ -2105,43 +2113,37 @@ cdn := PROD|STAGING|BETA|TEST|DEV|???
             {{/if}}
         </div>
     </div>
-</section>`;var l1=`<!-- QGDS Component: Loading Quick exit -->
+</section>`;var l1=`{{! Quick exit component always uses the dark-alt colour palette. }}
+<div class="qld-quick-exit dark-alt">
+  <div class="container qld-quick-exit-inner">
+    <div class="qld-quick-exit-tips">
 
-<div class="qld-quick-exit"><!-- dark -->
-  <div class="container">
-    <div class="qld-quick-exit-inner container-fluid {{#if hasIconInfo}} has-icon-info{{/if}}{{#if hasTooltip}} has-tooltip{{/if}}">
-      <div class="qg-quick-exit__tips">
-        {{#if hasIconInfo}}
-          <span class="icon-info"></span>
-        {{/if}}
-        <p class="qld-quick-exit-tip-title">{{{exitMessage}}}</p>
-        <a href="{{browseSafelyOnlineURL}}" class="qld-quick-exit-tip-link">
-          <span>{{exitMessageLinkText}}</span>
+      <div class="qld-quick-exit-tip-title">
+        {{#ifAll messageLong messageShort}}
+          <span class="d-md-none">{{messageShort}}</span>
+          <span class="d-none d-md-inline">{{messageLong}}</span>
+        {{else}}
+          {{isdefined messageLong messageShort}}
+        {{/ifAll}}
+      </div>
+
+      {{#if tipsHref}}
+        <a href="{{tipsHref}}" class="qld-quick-exit-tip-link">
+          {{#ifAll tipsLong tipsShort}}
+            <span class="d-md-none">{{tipsShort}}</span>
+            <span class="d-none d-md-inline">{{tipsLong}}</span>
+          {{else}}
+            {{isdefined tipsLong tipsShort}}
+          {{/ifAll}}
         </a>
-      </div>
-      <div class="qld-quick-exit-actions">
-        {{#if hasTooltip}}
-          <ul class="qld-quick-exit-list">
-            <li class="qld-quick-exit-item qld-tooltip-container">
-              <input type="checkbox" id="qld-quick-exit-input" class="qld-quick-exit-input sr-only" />
-              <label for="qld-quick-exit-input" class="qld-quick-exit-label qld-tooltip-parent">
-                <span class="qld-tooltip-prompt">{{qldTooltipPrompt}}</span>
-                <div class="qld-tooltip-wrapper">
-                  <div class="qld-tooltip">
-                    <span class="qld-tooltip-content">{{qldTooltipContent}}</span>
-                  </div>
-                </div>
-              </label>
-            </li>
-            
-            <li class="qld-quick-exit-item">
-              {{/if}}
-                <button class="btn btn-secondary qld-quick-exit-button">{{{quickExitButtonText}}}</button>
-              {{#if hasTooltip}}
-            </li>   
-          </ul>
-        {{/if}}
-      </div>
+      {{/if}}
+
+    </div>
+    <div class="qld-quick-exit-actions">
+      <button
+        class="btn btn-primary qld-quick-exit-button"
+        type="button"
+      >{{isdefined buttonText "Close this site"}}</button>
     </div>
   </div>
 </div>`;var n1=`<!-- 
@@ -2548,6 +2550,6 @@ cdn := PROD|STAGING|BETA|TEST|DEV|???
     {{/if}}
 
 </section>
-`;function d(e){e.registerPartial("accordion",f),e.registerPartial("backToTop",p),e.registerPartial("banner",u),e.registerPartial("blockquote",m),e.registerPartial("breadcrumbs",g),e.registerPartial("breadcrumbsWrapper",h),e.registerPartial("button",v),e.registerPartial("callout",b),e.registerPartial("callToAction",L),e.registerPartial("card",H),e.registerPartial("containerLayout",V),e.registerPartial("contentFooter",M),e.registerPartial("contentFooterWrapper",k),e.registerPartial("contentPageWithForm",y),e.registerPartial("contentPageWithSideNavigation",q),e.registerPartial("contentWrapper",Z),e.registerPartial("correctincorrect",x),e.registerPartial("customLinks",w),e.registerPartial("dateinput",T),e.registerPartial("details",S),e.registerPartial("directionLinks",A),e.registerPartial("feedbackForm",D),e.registerPartial("followLinks",P),e.registerPartial("footer",O),e.registerPartial("formcheck",I),e.registerPartial("fullPage",R),e.registerPartial("globalAlert",E),e.registerPartial("head",_),e.registerPartial("header",G),e.registerPartial("headerBrand",N),e.registerPartial("homePage",F),e.registerPartial("icon",Q),e.registerPartial("image",B),e.registerPartial("inpageAlert",j),e.registerPartial("inpagenav",W),e.registerPartial("link",J),e.registerPartial("linkColumns",Y),e.registerPartial("logo",U),e.registerPartial("logoCOADeliveringForQLD",$),e.registerPartial("logoCOALandscape",z),e.registerPartial("logoCOALandscape2Lines",K),e.registerPartial("mainContainerWrapper",X),e.registerPartial("metaDcTerms",e1),e.registerPartial("metaOpenGraph",i1),e.registerPartial("modal",a1),e.registerPartial("navbar",t1),e.registerPartial("pagination",C1),e.registerPartial("promotionalPanel",s1),e.registerPartial("quickexit",l1),e.registerPartial("searchInput",n1),e.registerPartial("select",o1),e.registerPartial("sidenav",r1),e.registerPartial("sidenavWrapper",d1),e.registerPartial("skipLinks",c1),e.registerPartial("spinner",f1),e.registerPartial("table",p1),e.registerPartial("tabs",u1),e.registerPartial("tag",m1),e.registerPartial("textarea",g1),e.registerPartial("textbox",h1),e.registerPartial("typography",v1),e.registerPartial("video",b1)}typeof Handlebars!="undefined"&&d(Handlebars);var L1=!1;function H1(e){typeof e=="undefined"&&console.error("Handlebars.init requires HandleBars"),typeof e!="undefined"?(L1?console.log("HandleBars Helpers And Partials already loaded, loading again"):L1=!0,r(e),d(e)):console.log("Handlebars not found, init failed")}typeof Handlebars!="undefined"&&H1(Handlebars);})();
-//# @qld-gov-au/qgds-bootstrap5 - v2.4.6
+`;function d(e){e.registerPartial("accordion",f),e.registerPartial("backToTop",p),e.registerPartial("banner",u),e.registerPartial("blockquote",m),e.registerPartial("breadcrumbs",g),e.registerPartial("breadcrumbsWrapper",h),e.registerPartial("button",v),e.registerPartial("callout",b),e.registerPartial("callToAction",L),e.registerPartial("card",H),e.registerPartial("containerLayout",V),e.registerPartial("contentFooter",M),e.registerPartial("contentFooterWrapper",k),e.registerPartial("contentPageWithForm",y),e.registerPartial("contentPageWithSideNavigation",Z),e.registerPartial("contentWrapper",q),e.registerPartial("correctincorrect",x),e.registerPartial("customLinks",w),e.registerPartial("dateinput",T),e.registerPartial("details",S),e.registerPartial("directionLinks",A),e.registerPartial("feedbackForm",D),e.registerPartial("followLinks",P),e.registerPartial("footer",O),e.registerPartial("formcheck",I),e.registerPartial("fullPage",R),e.registerPartial("globalAlert",E),e.registerPartial("head",_),e.registerPartial("header",G),e.registerPartial("headerBrand",N),e.registerPartial("homePage",F),e.registerPartial("icon",Q),e.registerPartial("image",B),e.registerPartial("inpageAlert",j),e.registerPartial("inpagenav",W),e.registerPartial("link",J),e.registerPartial("linkColumns",Y),e.registerPartial("logo",U),e.registerPartial("logoCOADeliveringForQLD",$),e.registerPartial("logoCOALandscape",z),e.registerPartial("logoCOALandscape2Lines",K),e.registerPartial("mainContainerWrapper",X),e.registerPartial("metaDcTerms",e1),e.registerPartial("metaOpenGraph",i1),e.registerPartial("modal",a1),e.registerPartial("navbar",t1),e.registerPartial("pagination",C1),e.registerPartial("promotionalPanel",s1),e.registerPartial("quickexit",l1),e.registerPartial("searchInput",n1),e.registerPartial("select",o1),e.registerPartial("sidenav",r1),e.registerPartial("sidenavWrapper",d1),e.registerPartial("skipLinks",c1),e.registerPartial("spinner",f1),e.registerPartial("table",p1),e.registerPartial("tabs",u1),e.registerPartial("tag",m1),e.registerPartial("textarea",g1),e.registerPartial("textbox",h1),e.registerPartial("typography",v1),e.registerPartial("video",b1)}typeof Handlebars!="undefined"&&d(Handlebars);var L1=!1;function H1(e){typeof e=="undefined"&&console.error("Handlebars.init requires HandleBars"),typeof e!="undefined"?(L1?console.log("HandleBars Helpers And Partials already loaded, loading again"):L1=!0,r(e),d(e)):console.log("Handlebars not found, init failed")}typeof Handlebars!="undefined"&&H1(Handlebars);})();
+//# @qld-gov-au/qgds-bootstrap5 - v2.4.9
 //# sourceMappingURL=handlebars.partials.js.map
