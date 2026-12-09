@@ -1168,7 +1168,7 @@
   </section>
   {{/each }}
 </div>`;var _=`
-<!-- VERSION_DETAILS={"project_id":"@qld-gov-au/qgds-bootstrap5","version":"2.4.9","branch":"merge-main-into-develop","tag":"","commit":"c9bee0397a92f2c54e6be856f294a2568a0439db","majorVersion":"v2"} -->
+<!-- VERSION_DETAILS={"project_id":"@qld-gov-au/qgds-bootstrap5","version":"2.4.9","branch":"merge-main-into-develop","tag":"","commit":"d6ee941bb58b1a134a06b8ac383593457dc2a75e","majorVersion":"v2"} -->
 
 {{! Select environment, used verbatium if not using predefind key
 cdn := PROD|STAGING|BETA|TEST|DEV|???
@@ -1314,7 +1314,7 @@ cdn := PROD|STAGING|BETA|TEST|DEV|???
             </div>
         </div>
     </div>
-    {{#if assets.siteSearch.value}}
+    {{#if searchInputData}}
         <div id="qld-header-search-overlay" class="qld-header-search-overlay"></div>
     {{/if}}
 </header>`;var N=`
