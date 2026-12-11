@@ -1181,7 +1181,7 @@
   </section>
   {{/each }}
 </div>`;var _=`
-<!-- VERSION_DETAILS={"project_id":"@qld-gov-au/qgds-bootstrap5","version":"2.4.9","branch":"refactor-data-api-and-template","tag":"","commit":"5b352c58d7dc9e1e5118bf256f0fe612b28f639e","majorVersion":"v2"} -->
+<!-- VERSION_DETAILS={"project_id":"@qld-gov-au/qgds-bootstrap5","version":"2.4.9","branch":"refactor-data-api-and-template","tag":"","commit":"b82aca12bb8468c31ca2714fb1d6d86a9cb922d1","majorVersion":"v2"} -->
 
 {{! Select environment, used verbatium if not using predefind key
 cdn := PROD|STAGING|BETA|TEST|DEV|???
