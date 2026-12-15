@@ -1168,7 +1168,7 @@
   </section>
   {{/each }}
 </div>`;var _=`
-<!-- VERSION_DETAILS={"project_id":"@qld-gov-au/qgds-bootstrap5","version":"2.4.9","branch":"develop","tag":"","commit":"0f54881828dfd8a5d9f2cc6f520e01c0f159e61d","majorVersion":"v2"} -->
+<!-- VERSION_DETAILS={"project_id":"@qld-gov-au/qgds-bootstrap5","version":"2.4.9","branch":"develop","tag":"","commit":"89ba5bfc2128a38e70f46e00dcdf1dc8993988e9","majorVersion":"v2"} -->
 
 {{! Select environment, used verbatium if not using predefind key
 cdn := PROD|STAGING|BETA|TEST|DEV|???
